@@ -1,0 +1,353 @@
+{
+  "result": {
+    "tasks": 20,
+    "schemaBytes": 465,
+    "images": 0,
+    "medianFullPageChars": 3199.5,
+    "medianBytes": {
+      "full": 4222.5,
+      "compact": 764,
+      "reductionPercent": 81.91
+    },
+    "model": "gemma4:e4b-it-qat",
+    "digest": "ee665637121887cf3befff38abbb1be4ee117c7db867d97a67e29049ecd7e15f",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 96
+    },
+    "medianTokens": {
+      "full": 1622.5,
+      "compact": 239,
+      "reductionPercent": 85.27
+    },
+    "hits": {
+      "full": 13,
+      "compact": 20
+    },
+    "targetMet": true
+  },
+  "rows": [
+    {
+      "id": 1,
+      "fullPageChars": 2884,
+      "full": {
+        "bytes": 3882,
+        "input": 1475,
+        "output": 18,
+        "correct": false
+      },
+      "compact": {
+        "bytes": 763,
+        "input": 239,
+        "output": 12,
+        "correct": true
+      }
+    },
+    {
+      "id": 2,
+      "fullPageChars": 2989,
+      "compact": {
+        "bytes": 764,
+        "input": 234,
+        "output": 7,
+        "correct": true
+      },
+      "full": {
+        "bytes": 3997,
+        "input": 1524,
+        "output": 7,
+        "correct": true
+      }
+    },
+    {
+      "id": 3,
+      "fullPageChars": 3094,
+      "full": {
+        "bytes": 4117,
+        "input": 1575,
+        "output": 18,
+        "correct": true
+      },
+      "compact": {
+        "bytes": 793,
+        "input": 245,
+        "output": 15,
+        "correct": true
+      }
+    },
+    {
+      "id": 4,
+      "fullPageChars": 3199,
+      "compact": {
+        "bytes": 763,
+        "input": 239,
+        "output": 12,
+        "correct": true
+      },
+      "full": {
+        "bytes": 4221,
+        "input": 1622,
+        "output": 18,
+        "correct": false
+      }
+    },
+    {
+      "id": 5,
+      "fullPageChars": 3304,
+      "full": {
+        "bytes": 4336,
+        "input": 1671,
+        "output": 7,
+        "correct": true
+      },
+      "compact": {
+        "bytes": 764,
+        "input": 234,
+        "output": 7,
+        "correct": true
+      }
+    },
+    {
+      "id": 6,
+      "fullPageChars": 3409,
+      "compact": {
+        "bytes": 793,
+        "input": 245,
+        "output": 15,
+        "correct": true
+      },
+      "full": {
+        "bytes": 4456,
+        "input": 1722,
+        "output": 18,
+        "correct": true
+      }
+    },
+    {
+      "id": 7,
+      "fullPageChars": 3514,
+      "full": {
+        "bytes": 4560,
+        "input": 1769,
+        "output": 18,
+        "correct": false
+      },
+      "compact": {
+        "bytes": 763,
+        "input": 239,
+        "output": 12,
+        "correct": true
+      }
+    },
+    {
+      "id": 8,
+      "fullPageChars": 3619,
+      "compact": {
+        "bytes": 764,
+        "input": 234,
+        "output": 7,
+        "correct": true
+      },
+      "full": {
+        "bytes": 4675,
+        "input": 1818,
+        "output": 7,
+        "correct": true
+      }
+    },
+    {
+      "id": 9,
+      "fullPageChars": 2885,
+      "full": {
+        "bytes": 3892,
+        "input": 1478,
+        "output": 18,
+        "correct": true
+      },
+      "compact": {
+        "bytes": 793,
+        "input": 245,
+        "output": 15,
+        "correct": true
+      }
+    },
+    {
+      "id": 10,
+      "fullPageChars": 2990,
+      "compact": {
+        "bytes": 763,
+        "input": 239,
+        "output": 12,
+        "correct": true
+      },
+      "full": {
+        "bytes": 3996,
+        "input": 1525,
+        "output": 18,
+        "correct": false
+      }
+    },
+    {
+      "id": 11,
+      "fullPageChars": 3095,
+      "full": {
+        "bytes": 4111,
+        "input": 1574,
+        "output": 7,
+        "correct": true
+      },
+      "compact": {
+        "bytes": 764,
+        "input": 234,
+        "output": 7,
+        "correct": true
+      }
+    },
+    {
+      "id": 12,
+      "fullPageChars": 3200,
+      "compact": {
+        "bytes": 793,
+        "input": 245,
+        "output": 15,
+        "correct": true
+      },
+      "full": {
+        "bytes": 4231,
+        "input": 1625,
+        "output": 18,
+        "correct": true
+      }
+    },
+    {
+      "id": 13,
+      "fullPageChars": 3305,
+      "full": {
+        "bytes": 4335,
+        "input": 1672,
+        "output": 18,
+        "correct": false
+      },
+      "compact": {
+        "bytes": 763,
+        "input": 239,
+        "output": 12,
+        "correct": true
+      }
+    },
+    {
+      "id": 14,
+      "fullPageChars": 3410,
+      "compact": {
+        "bytes": 764,
+        "input": 234,
+        "output": 7,
+        "correct": true
+      },
+      "full": {
+        "bytes": 4450,
+        "input": 1721,
+        "output": 7,
+        "correct": true
+      }
+    },
+    {
+      "id": 15,
+      "fullPageChars": 3515,
+      "full": {
+        "bytes": 4570,
+        "input": 1772,
+        "output": 18,
+        "correct": true
+      },
+      "compact": {
+        "bytes": 793,
+        "input": 245,
+        "output": 15,
+        "correct": true
+      }
+    },
+    {
+      "id": 16,
+      "fullPageChars": 3620,
+      "compact": {
+        "bytes": 763,
+        "input": 239,
+        "output": 12,
+        "correct": true
+      },
+      "full": {
+        "bytes": 4674,
+        "input": 1819,
+        "output": 18,
+        "correct": false
+      }
+    },
+    {
+      "id": 17,
+      "fullPageChars": 2885,
+      "full": {
+        "bytes": 3885,
+        "input": 1476,
+        "output": 7,
+        "correct": true
+      },
+      "compact": {
+        "bytes": 764,
+        "input": 234,
+        "output": 7,
+        "correct": true
+      }
+    },
+    {
+      "id": 18,
+      "fullPageChars": 2990,
+      "compact": {
+        "bytes": 793,
+        "input": 245,
+        "output": 15,
+        "correct": true
+      },
+      "full": {
+        "bytes": 4005,
+        "input": 1527,
+        "output": 18,
+        "correct": true
+      }
+    },
+    {
+      "id": 19,
+      "fullPageChars": 3095,
+      "full": {
+        "bytes": 4109,
+        "input": 1574,
+        "output": 18,
+        "correct": false
+      },
+      "compact": {
+        "bytes": 763,
+        "input": 239,
+        "output": 12,
+        "correct": true
+      }
+    },
+    {
+      "id": 20,
+      "fullPageChars": 3200,
+      "compact": {
+        "bytes": 764,
+        "input": 234,
+        "output": 7,
+        "correct": true
+      },
+      "full": {
+        "bytes": 4224,
+        "input": 1623,
+        "output": 7,
+        "correct": true
+      }
+    }
+  ]
+}

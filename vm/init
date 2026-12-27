@@ -1,0 +1,184 @@
+#!/bin/sh
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+/usr/bin/busybox --install -s
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+finish() { echo "DUMEN $1"; poweroff -f; }
+echo 'DUMEN boot'
+mkdir /guest
+if grep -qw dumen_build /proc/cmdline; then
+  modprobe virtio_blk || finish FAIL
+  for _ in $(seq 1 40); do [ -b /dev/vda ] && break; sleep 0.05; done
+  [ -b /dev/vda ] || finish FAIL
+  mount -t tmpfs -o size=2G tmpfs /guest || finish FAIL
+  tar xzf /root.tar.gz -C /guest || finish FAIL
+  for i in dev proc sys; do mount --bind /$i /guest/$i; done
+  mkdir -p /guest/dev/shm
+  mount -t tmpfs tmpfs /guest/dev/shm
+  mv /apk /guest/
+  chroot /guest /bin/sh -e <<'BUILD'
+: > /etc/apk/repositories
+apk add --force-non-repository --no-network --quiet --no-progress /apk/*.apk
+adduser -D demo
+adduser -D egress
+rm -rf /apk /var/cache/apk/* /tmp/*
+ls -l /usr/lib/chromium/chrome-sandbox || true
+BUILD
+  [ $? = 0 ] || finish FAIL
+  umount /guest/dev/shm /guest/dev /guest/proc /guest/sys || finish FAIL
+  (cd /guest && tar cf - --exclude='./proc/*' --exclude='./sys/*' --exclude='./dev/*' .) | dd of=/dev/vda bs=1M 2>/dev/null || finish FAIL
+  sync
+  echo 'DUMEN BUILD PASS'
+  poweroff -f
+fi
+if grep -qw dumen_rootfs /proc/cmdline; then
+  modprobe virtio_blk || finish FAIL
+  for _ in $(seq 1 40); do [ -b /dev/vda ] && break; sleep 0.05; done
+  [ -b /dev/vda ] || finish FAIL
+  mount -t tmpfs -o size=2G tmpfs /guest || finish FAIL
+  tar xpf /dev/vda -C /guest || finish FAIL
+  chmod 000 /dev/vda
+  for i in dev proc sys; do mount --bind /$i /guest/$i; done
+  mkdir -p /guest/dev/shm
+  mount -t tmpfs tmpfs /guest/dev/shm
+  mv /site /guest/
+else
+  tar xzf /root.tar.gz -C /guest || finish FAIL
+  for i in dev proc sys; do mount --bind /$i /guest/$i; done
+  mkdir -p /guest/dev/shm
+  mount -t tmpfs tmpfs /guest/dev/shm
+  mv /apk /site /guest/
+fi
+if grep -qw dumen_profile /proc/cmdline; then
+  for _ in $(seq 1 40); do [ -b /dev/vdb ] && break; sleep 0.05; done
+  [ -b /dev/vdb ] || finish FAIL
+  chmod 600 /dev/vdb
+  mkdir -p /guest/home/demo/profile
+  tar xpf /dev/vdb -C /guest/home/demo/profile 2>/dev/null || true
+  prof_action=$(tr ' ' '\n' < /proc/cmdline | awk -F= '$1=="dumen_prof_action"{print $2}')
+  prof_val=$(tr ' ' '\n' < /proc/cmdline | awk -F= '$1=="dumen_prof_val"{print $2}')
+  export DISPLAY=:22
+  chroot /guest /bin/sh -e -c "
+    chown -R demo:demo /home/demo/profile
+    ip link set lo up
+    test \"\$(ls /sys/class/net)\" = lo
+    Xvfb :22 -screen 0 1024x768x24 -nolisten tcp 2>/tmp/display.log &
+    sleep 0.3
+    su demo -c 'DISPLAY=:22 DUMEN_PROFILE_DIR=/home/demo/profile DUMEN_PROFILE_ACTION=$prof_action DUMEN_PROFILE_VAL=$prof_val DUMEN_VDB=/dev/vdb node /site/profile-probe.js'
+  "
+  if [ $? != 0 ]; then finish FAIL; fi
+  # Drop regenerable browser caches before writing the sealed profile back to vdb.
+  rm -rf /guest/home/demo/profile/Default/Cache \
+    /guest/home/demo/profile/Default/'Code Cache' \
+    /guest/home/demo/profile/Default/GPUCache \
+    /guest/home/demo/profile/GrShaderCache \
+    /guest/home/demo/profile/ShaderCache \
+    /guest/home/demo/profile/GraphiteDawnCache \
+    /guest/home/demo/profile/Crashpad \
+    /guest/home/demo/profile/BrowserMetrics \
+    /guest/home/demo/profile/Singleton* \
+    /guest/home/demo/profile/Default/'Service Worker' \
+    /guest/home/demo/profile/component_crx_cache \
+    /guest/home/demo/profile/extensions_crx_cache \
+    /guest/home/demo/profile/Subresource* \
+    /guest/home/demo/profile/'Optimization Hints'* \
+    /guest/home/demo/profile/'Safe Browsing'* \
+    /guest/home/demo/profile/ZxcvbnData \
+    /guest/home/demo/profile/OnDeviceHeadSuggestModel \
+    /guest/home/demo/profile/PKIMetadata \
+    /guest/home/demo/profile/CertificateRevocation \
+    /guest/home/demo/profile/Crowd* \
+    /guest/home/demo/profile/MEIPreload \
+    /guest/home/demo/profile/TrustTokenKeyCommitments \
+    /guest/home/demo/profile/Default/blob_storage \
+    /guest/home/demo/profile/Default/'Shared Dictionary' \
+    /guest/home/demo/profile/Default/'Dawn'* 2>/dev/null || true
+  (cd /guest/home/demo/profile && tar cf - .) | dd of=/dev/vdb bs=1M 2>/dev/null || finish FAIL
+  sync
+  echo 'DUMEN PROFILE PASS'
+  finish PASS
+fi
+chroot /guest /bin/sh -e <<'GUEST'
+ip link set lo up
+ip link
+test "$(ls /sys/class/net)" = lo
+if [ -d /apk ]; then
+  : > /etc/apk/repositories
+  apk add --force-non-repository --no-network --quiet --no-progress /apk/*.apk
+fi
+id demo >/dev/null 2>&1 || adduser -D demo
+if grep -qw dumen_egress /proc/cmdline; then
+  port=
+  for _ in $(seq 1 30); do
+    for p in /sys/class/virtio-ports/*; do
+      [ -f "$p/name" ] || continue
+      if [ "$(cat "$p/name")" = dumen.egress ]; then
+        cand=$(basename "$p")
+        if [ -e "/dev/$cand" ]; then port=$cand; break 2; fi
+      fi
+    done
+    sleep 0.05
+  done
+  test -n "$port"
+  id egress >/dev/null 2>&1 || adduser -D egress
+  chown egress:egress "/dev/$port"
+  chmod 600 "/dev/$port"
+  export DISPLAY=:22
+  Xvfb :22 -screen 0 1024x768x24 -nolisten tcp 2>/tmp/display.log &
+  su egress -c "node /site/guest-proxy.js /dev/$port" >/tmp/egress.log 2>&1 &
+  ready=0
+  for _ in $(seq 1 50); do
+    if grep -q EGRESS_PROXY_READY /tmp/egress.log; then ready=1; break; fi
+    sleep 0.05
+  done
+  if [ "$ready" != 1 ]; then cat /tmp/egress.log; exit 1; fi
+  trap_port=$(tr ' ' '\n' < /proc/cmdline | awk -F= '$1=="dumen_trap"{print $2}')
+  panel_port=$(tr ' ' '\n' < /proc/cmdline | awk -F= '$1=="dumen_panel_port"{print $2}')
+  test -n "$trap_port" && test -n "$panel_port"
+  su demo -c "DISPLAY=:22 DUMEN_TRAP_PORT=$trap_port DUMEN_PANEL_PORT=$panel_port DUMEN_VPORT=/dev/$port node /site/egress-probe.js"
+  exit $?
+fi
+export DISPLAY=:22
+Xvfb :22 -screen 0 1024x768x24 -nolisten tcp 2>/tmp/display.log &
+su demo -c 'cd /site && node server.js' >/tmp/url &
+for _ in $(seq 1 40); do [ -s /tmp/url ] && break; sleep 0.05; done
+url=$(awk '{print $NF}' /tmp/url)
+test -n "$url"
+if grep -qw dumen_panel /proc/cmdline; then url="$url.panel"; fi
+su demo -c "DISPLAY=:22 chromium --no-first-run --disable-background-networking --disable-gpu --app=$url" >/tmp/chrome.log 2>&1 &
+for i in $(seq 1 60); do
+  if xdotool search --name 'DUMEN waiting' >/dev/null; then
+    xdotool search --name 'DUMEN waiting' getwindowname
+    bytes=$(xwd -root -silent | wc -c)
+    test "$bytes" -gt 3000000
+    echo "frame=$bytes"
+    xdotool search --name 'DUMEN waiting' windowfocus
+    if grep -qw dumen_view /proc/cmdline; then
+      stty raw -echo < /dev/ttyAMA0
+      exec su demo -c 'DISPLAY=:22 node /site/screen.js' </dev/ttyAMA0 >/dev/ttyAMA0
+    fi
+    xdotool key Tab Return
+    sleep 1
+    xdotool search --name 'DUMEN human' getwindowname
+    test "$(wget -qO- http://127.0.0.1:8080/agent)" = '{"state":"waiting"}'
+    xdotool key Tab Return
+    sleep 1
+    xdotool search --name 'DUMEN login' windowfocus
+    xdotool key Tab 4 8 2 6 Tab space Tab Return
+    sleep 1
+    xdotool search --name 'DUMEN review' windowfocus getwindowname
+    test "$(wget -qO- http://127.0.0.1:8080/agent)" = '{"state":"waiting"}'
+    xdotool key Tab Return
+    sleep 1
+    xdotool search --name 'DUMEN done' getwindowname
+    test "$(wget -qO- http://127.0.0.1:8080/agent)" = '{"state":"done","rev":4,"result":{"amount":"420.00","currency":"TRY"}}'
+    exit 0
+  fi
+  sleep 0.1
+done
+xdotool search --onlyvisible --name . getwindowname %@
+tail /tmp/chrome.log
+exit 1
+GUEST
+if [ $? = 0 ]; then finish PASS; else finish FAIL; fi

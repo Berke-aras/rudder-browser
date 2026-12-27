@@ -1,0 +1,47 @@
+services:
+  dumen:
+    build: .
+    restart: unless-stopped
+    environment:
+      DUMEN_PORT: "4450"
+      DUMEN_BIND: "0.0.0.0"
+      DUMEN_PUBLIC_ORIGIN: "${DUMEN_PUBLIC_ORIGIN:-https://panel.example.com}"
+      DUMEN_REMOTE_MCP: "${DUMEN_REMOTE_MCP:-0}"
+    ports:
+      - "127.0.0.1:4450:4450"
+    volumes:
+      - dumen_runtime:/app/.runtime
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    shm_size: "1gb"
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["caddy"]
+    restart: unless-stopped
+    depends_on:
+      - dumen
+    environment:
+      DUMEN_DOMAIN: "${DUMEN_DOMAIN:-panel.example.com}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    depends_on:
+      - dumen
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+
+volumes:
+  dumen_runtime:
+  caddy_data:
+  caddy_config:

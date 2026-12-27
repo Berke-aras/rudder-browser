@@ -1,0 +1,194 @@
+{
+  "result": {
+    "tasks": 20,
+    "schemaBytes": 465,
+    "images": 0,
+    "medianBytes": {
+      "full": 1004,
+      "compact": 764,
+      "reductionPercent": 23.9
+    }
+  },
+  "rows": [
+    {
+      "id": 1,
+      "full": {
+        "bytes": 800
+      },
+      "compact": {
+        "bytes": 763
+      }
+    },
+    {
+      "id": 2,
+      "compact": {
+        "bytes": 764
+      },
+      "full": {
+        "bytes": 931
+      }
+    },
+    {
+      "id": 3,
+      "full": {
+        "bytes": 1006
+      },
+      "compact": {
+        "bytes": 793
+      }
+    },
+    {
+      "id": 4,
+      "compact": {
+        "bytes": 761
+      },
+      "full": {
+        "bytes": 1058
+      }
+    },
+    {
+      "id": 5,
+      "full": {
+        "bytes": 1258
+      },
+      "compact": {
+        "bytes": 791
+      }
+    },
+    {
+      "id": 6,
+      "compact": {
+        "bytes": 764
+      },
+      "full": {
+        "bytes": 796
+      }
+    },
+    {
+      "id": 7,
+      "full": {
+        "bytes": 937
+      },
+      "compact": {
+        "bytes": 763
+      }
+    },
+    {
+      "id": 8,
+      "compact": {
+        "bytes": 793
+      },
+      "full": {
+        "bytes": 1009
+      }
+    },
+    {
+      "id": 9,
+      "full": {
+        "bytes": 1056
+      },
+      "compact": {
+        "bytes": 764
+      }
+    },
+    {
+      "id": 10,
+      "compact": {
+        "bytes": 764
+      },
+      "full": {
+        "bytes": 1251
+      }
+    },
+    {
+      "id": 11,
+      "full": {
+        "bytes": 812
+      },
+      "compact": {
+        "bytes": 795
+      }
+    },
+    {
+      "id": 12,
+      "compact": {
+        "bytes": 766
+      },
+      "full": {
+        "bytes": 945
+      }
+    },
+    {
+      "id": 13,
+      "full": {
+        "bytes": 994
+      },
+      "compact": {
+        "bytes": 764
+      }
+    },
+    {
+      "id": 14,
+      "compact": {
+        "bytes": 793
+      },
+      "full": {
+        "bytes": 1056
+      }
+    },
+    {
+      "id": 15,
+      "full": {
+        "bytes": 1261
+      },
+      "compact": {
+        "bytes": 769
+      }
+    },
+    {
+      "id": 16,
+      "compact": {
+        "bytes": 764
+      },
+      "full": {
+        "bytes": 797
+      }
+    },
+    {
+      "id": 17,
+      "full": {
+        "bytes": 944
+      },
+      "compact": {
+        "bytes": 794
+      }
+    },
+    {
+      "id": 18,
+      "compact": {
+        "bytes": 764
+      },
+      "full": {
+        "bytes": 1002
+      }
+    },
+    {
+      "id": 19,
+      "full": {
+        "bytes": 1050
+      },
+      "compact": {
+        "bytes": 764
+      }
+    },
+    {
+      "id": 20,
+      "compact": {
+        "bytes": 795
+      },
+      "full": {
+        "bytes": 1256
+      }
+    }
+  ]
+}

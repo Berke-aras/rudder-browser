@@ -1,0 +1,52 @@
+{
+  "name": "rudder-browser",
+  "version": "1.0.0",
+  "description": "Rudder (Dümen) — Low-token, isolated, phone-manageable shared browser for AI agents (MCP + WebAuthn Passkey + NIC-less QEMU VM)",
+  "license": "MIT",
+  "homepage": "https://github.com/Berke-aras/rudder-browser",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Berke-aras/rudder-browser.git"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "setup": "node local/setup.js",
+    "test": "node --test --test-concurrency=4",
+    "vm": "sh vm/run.sh",
+    "view": "sh vm/run.sh view",
+    "check:view": "node vm/check.js",
+    "check:queue": "node --test test/queue.test.js",
+    "panel": "node local/panel.js",
+    "check:panel": "node --test test/panel.test.js",
+    "check:egress": "node --test test/egress.test.js",
+    "check:vm-egress": "node --test checks/vm-egress.js",
+    "check:vm-profile": "node --test checks/vm-profile.js",
+    "check:mcp-clients": "node --test checks/mcp-clients.js",
+    "check:service": "sh scripts/service-account.sh --status",
+    "check:k09-long": "node checks/k09-long.js",
+    "check:isolation": "node --test checks/isolation.js",
+    "check:env": "node checks/env-audit.js",
+    "check:cli": "node --test test/cli.test.js",
+    "check:mcp": "node --test test/mcp.test.js",
+    "check:idle": "node --test checks/idle.js",
+    "check:measure": "node checks/measure.js",
+    "check:panel-vm": "node --test checks/panel-vm.js",
+    "check:touch": "DUMEN_TOUCH=1 node --test checks/panel-vm.js",
+    "check:panel-loss": "DUMEN_LOSS=1 node --test checks/panel-vm.js",
+    "check:key-vm": "DUMEN_KEY=1 node --test checks/panel-vm.js",
+    "check:controls": "DUMEN_CONTROLS=1 node --test checks/panel-vm.js",
+    "check:handoff": "DUMEN_KEY=1 DUMEN_CATALOG=1 node --test checks/panel-vm.js",
+    "check:sdk": "DUMEN_SDK=1 DUMEN_KEY=1 DUMEN_CATALOG=1 node --test checks/panel-vm.js",
+    "try": "node local/demo.js",
+    "check:try": "node --test checks/try.js",
+    "check:release": "sh checks/release.sh",
+    "check:revoke": "DUMEN_KEY=1 DUMEN_REVOKE=1 node --test checks/panel-vm.js"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "14.2.1"
+  }
+}

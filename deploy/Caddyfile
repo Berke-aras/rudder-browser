@@ -1,0 +1,10 @@
+{$DUMEN_DOMAIN} {
+  reverse_proxy dumen:4450 {
+    header_up Host {host}
+    header_up X-Forwarded-Proto {scheme}
+    header_up X-Forwarded-For {remote_host}
+  }
+  header {
+    -Server
+  }
+}

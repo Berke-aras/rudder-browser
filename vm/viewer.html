@@ -1,0 +1,14 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dümen · Sanal ekran</title>
+<style>
+body{margin:auto;padding:16px;max-width:1024px;background:#10242b;color:#e2f1ed;font:16px system-ui}
+header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}strong{margin-right:auto}
+button{padding:12px;border:none;border-radius:9px;color:#10242b;background:#88edd1;font:bold 15px system-ui}
+button:disabled{opacity:.4}canvas{width:100%;background:#07181e;border-radius:12px;margin:12px 0}
+p{color:#b7ccc9}nav button{background:#dbe9e6}
+</style>
+<header><strong>Dümen　/　Yerel prova</strong><button id="take">Ekranı aç</button><button id="stop" disabled>Kapat</button></header>
+<p id="status" role="status">Yalnızca deneme verisi kullan. Bağlantıyı kesince sanal makine silinir.</p>
+<canvas width="1024" height="768"></canvas>
+<nav></nav><script type="module" src="/viewer.js"></script></html>

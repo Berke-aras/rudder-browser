@@ -1,0 +1,332 @@
+{
+  "result": {
+    "tasks": 20,
+    "schemaBytes": 465,
+    "images": 0,
+    "medianBytes": {
+      "full": 1004,
+      "compact": 764,
+      "reductionPercent": 23.9
+    },
+    "model": "gemma4:e4b-it-qat",
+    "digest": "ee665637121887cf3befff38abbb1be4ee117c7db867d97a67e29049ecd7e15f",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 2048,
+      "num_predict": 96
+    },
+    "medianTokens": {
+      "full": 331.5,
+      "compact": 240,
+      "reductionPercent": 27.6
+    },
+    "hits": {
+      "full": 12,
+      "compact": 20
+    },
+    "targetMet": false
+  },
+  "rows": [
+    {
+      "id": 1,
+      "full": {
+        "bytes": 800,
+        "input": 260,
+        "output": 18,
+        "correct": false
+      },
+      "compact": {
+        "bytes": 763,
+        "input": 239,
+        "output": 12,
+        "correct": true
+      }
+    },
+    {
+      "id": 2,
+      "compact": {
+        "bytes": 764,
+        "input": 234,
+        "output": 7,
+        "correct": true
+      },
+      "full": {
+        "bytes": 931,
+        "input": 296,
+        "output": 7,
+        "correct": true
+      }
+    },
+    {
+      "id": 3,
+      "full": {
+        "bytes": 1006,
+        "input": 332,
+        "output": 18,
+        "correct": true
+      },
+      "compact": {
+        "bytes": 793,
+        "input": 245,
+        "output": 15,
+        "correct": true
+      }
+    },
+    {
+      "id": 4,
+      "compact": {
+        "bytes": 761,
+        "input": 237,
+        "output": 10,
+        "correct": true
+      },
+      "full": {
+        "bytes": 1058,
+        "input": 352,
+        "output": 16,
+        "correct": false
+      }
+    },
+    {
+      "id": 5,
+      "full": {
+        "bytes": 1258,
+        "input": 421,
+        "output": 16,
+        "correct": true
+      },
+      "compact": {
+        "bytes": 791,
+        "input": 243,
+        "output": 13,
+        "correct": true
+      }
+    },
+    {
+      "id": 6,
+      "compact": {
+        "bytes": 764,
+        "input": 234,
+        "output": 7,
+        "correct": true
+      },
+      "full": {
+        "bytes": 796,
+        "input": 256,
+        "output": 7,
+        "correct": true
+      }
+    },
+    {
+      "id": 7,
+      "full": {
+        "bytes": 937,
+        "input": 299,
+        "output": 18,
+        "correct": false
+      },
+      "compact": {
+        "bytes": 763,
+        "input": 239,
+        "output": 12,
+        "correct": true
+      }
+    },
+    {
+      "id": 8,
+      "compact": {
+        "bytes": 793,
+        "input": 245,
+        "output": 15,
+        "correct": true
+      },
+      "full": {
+        "bytes": 1009,
+        "input": 332,
+        "output": 18,
+        "correct": true
+      }
+    },
+    {
+      "id": 9,
+      "full": {
+        "bytes": 1056,
+        "input": 352,
+        "output": 7,
+        "correct": true
+      },
+      "compact": {
+        "bytes": 764,
+        "input": 234,
+        "output": 7,
+        "correct": true
+      }
+    },
+    {
+      "id": 10,
+      "compact": {
+        "bytes": 764,
+        "input": 240,
+        "output": 13,
+        "correct": true
+      },
+      "full": {
+        "bytes": 1251,
+        "input": 424,
+        "output": 19,
+        "correct": false
+      }
+    },
+    {
+      "id": 11,
+      "full": {
+        "bytes": 812,
+        "input": 264,
+        "output": 20,
+        "correct": true
+      },
+      "compact": {
+        "bytes": 795,
+        "input": 247,
+        "output": 17,
+        "correct": true
+      }
+    },
+    {
+      "id": 12,
+      "compact": {
+        "bytes": 766,
+        "input": 242,
+        "output": 15,
+        "correct": true
+      },
+      "full": {
+        "bytes": 945,
+        "input": 305,
+        "output": 21,
+        "correct": false
+      }
+    },
+    {
+      "id": 13,
+      "full": {
+        "bytes": 994,
+        "input": 330,
+        "output": 18,
+        "correct": false
+      },
+      "compact": {
+        "bytes": 764,
+        "input": 234,
+        "output": 7,
+        "correct": true
+      }
+    },
+    {
+      "id": 14,
+      "compact": {
+        "bytes": 793,
+        "input": 245,
+        "output": 15,
+        "correct": true
+      },
+      "full": {
+        "bytes": 1056,
+        "input": 354,
+        "output": 18,
+        "correct": true
+      }
+    },
+    {
+      "id": 15,
+      "full": {
+        "bytes": 1261,
+        "input": 428,
+        "output": 24,
+        "correct": false
+      },
+      "compact": {
+        "bytes": 769,
+        "input": 245,
+        "output": 18,
+        "correct": true
+      }
+    },
+    {
+      "id": 16,
+      "compact": {
+        "bytes": 764,
+        "input": 234,
+        "output": 7,
+        "correct": true
+      },
+      "full": {
+        "bytes": 797,
+        "input": 257,
+        "output": 7,
+        "correct": true
+      }
+    },
+    {
+      "id": 17,
+      "full": {
+        "bytes": 944,
+        "input": 302,
+        "output": 19,
+        "correct": true
+      },
+      "compact": {
+        "bytes": 794,
+        "input": 246,
+        "output": 16,
+        "correct": true
+      }
+    },
+    {
+      "id": 18,
+      "compact": {
+        "bytes": 764,
+        "input": 240,
+        "output": 13,
+        "correct": true
+      },
+      "full": {
+        "bytes": 1002,
+        "input": 331,
+        "output": 19,
+        "correct": false
+      }
+    },
+    {
+      "id": 19,
+      "full": {
+        "bytes": 1050,
+        "input": 351,
+        "output": 7,
+        "correct": true
+      },
+      "compact": {
+        "bytes": 764,
+        "input": 234,
+        "output": 7,
+        "correct": true
+      }
+    },
+    {
+      "id": 20,
+      "compact": {
+        "bytes": 795,
+        "input": 247,
+        "output": 17,
+        "correct": true
+      },
+      "full": {
+        "bytes": 1256,
+        "input": 424,
+        "output": 20,
+        "correct": true
+      }
+    }
+  ]
+}
